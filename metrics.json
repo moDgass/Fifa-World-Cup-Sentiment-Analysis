@@ -1,0 +1,61 @@
+{
+  "training": 45574,
+  "validation": 2000,
+  "validation_recall": {
+    "0.1": 0.67182,
+    "0.5": 0.67117,
+    "1.0": 0.6644
+  },
+  "selected_C": 0.1,
+  "majority": 1,
+  "test": 12280,
+  "labels": [
+    "negative",
+    "neutral",
+    "positive"
+  ],
+  "linear": {
+    "accuracy": 0.6072,
+    "macro_recall": 0.6077,
+    "macro_f1": 0.5981,
+    "confusion": [
+      [
+        2131,
+        1444,
+        396
+      ],
+      [
+        1139,
+        3784,
+        1011
+      ],
+      [
+        165,
+        669,
+        1541
+      ]
+    ]
+  },
+  "baseline": {
+    "accuracy": 0.4832,
+    "macro_recall": 0.3333,
+    "macro_f1": 0.2172,
+    "confusion": [
+      [
+        0,
+        3971,
+        0
+      ],
+      [
+        0,
+        5934,
+        0
+      ],
+      [
+        0,
+        2375,
+        0
+      ]
+    ]
+  }
+}

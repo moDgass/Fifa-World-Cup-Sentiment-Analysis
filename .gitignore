@@ -1,0 +1,9 @@
+.cache/
+.venv/
+__pycache__/
+*.pyc
+*.csv
+*.jsonl
+*.html
+*.pkl
+*.joblib
