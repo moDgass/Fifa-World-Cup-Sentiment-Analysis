@@ -34,3 +34,21 @@ class TestAnalysis(unittest.TestCase):
         unique(["Goal! @a"],[2],seen)
         texts,_=unique(["goal! @b","News"],[0,1],seen)
         self.assertEqual(texts,["news"])
+
+    def test_change_requires_adjacent_windows_and_enough_volume(self):
+        from matchday import swings
+        def row(minute, team, n, up):
+            return dict(utc=f"2026-06-01T00:{minute:02d}:00+00:00",team=team,n=n,positive=up,negative=n-up)
+        data=[row(0, "France", 6, 1), row(10, "France", 6, 5), row(30,"France",6,0),
+              row(40,"France",1,1), row(0,"Multiple teams",8,8), row(10,"Multiple teams",8,0)]
+        result=swings(data[::-1],10,5)
+        self.assertEqual(len(result),1)
+        self.assertEqual(result[0]["change"],1.3333)
+        self.assertEqual(swings(data,10,7),[])
+
+    def test_invalid_aliases_and_threshold(self):
+        for bad in ({"X":"France"}, {"X":[""]}, {"Unassigned":["X"]}):
+            with self.assertRaises(ValueError):
+                aggregate([],AlwaysPositive(),aliases=bad)
+        with self.assertRaises(ValueError):
+            aggregate([],AlwaysPositive(),minimum=0)

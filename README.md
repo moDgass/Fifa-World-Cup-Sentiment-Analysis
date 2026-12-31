@@ -17,6 +17,10 @@ Open `.cache/report/report.html` and inspect `summary.json` beside it. The short
 
 Posts are ordered by UTC time. Mentions and URLs are stripped, conventional RT reposts excluded and repeated normalized text counted once. Multi-team posts stay in a separate bucket. A mention indicates context and does not prove that the author supports or criticizes that team. The report omits handles, identifiers and raw text. Net sentiment is (positive − negative) / count.
 
+## When did the tone change?
+
+The HTML report shows the five largest changes in net sentiment between consecutive windows for a single team. The JSON contains all eligible pairs. Each window must have at least five unique posts by default. Change the threshold with `--minimum 20` for larger feeds. A gap in commentary breaks a comparison, and posts mentioning several teams never enter a team’s ranking. A change can range from −2 to +2. The ranking describes shifts in the comments and cannot identify which match event caused them.
+
 ## How good is the classifier?
 
 [Reproduce the scores](sentiment.py) · [Confusion matrices](metrics.json) · [Pinned sources](sources.json)
